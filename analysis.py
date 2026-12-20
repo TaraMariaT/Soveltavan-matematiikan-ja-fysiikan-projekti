@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -27,14 +25,20 @@ st.write(
     "kuljettu matka ja askelpituus."
 )
 
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+ACCELERATION_URL = (
+    "https://raw.githubusercontent.com/TaraMariaT/"
+    "Soveltavan-matematiikan-ja-fysiikan-projekti/"
+    "master/Data/Linear%20Acceleration.csv"
+)
 
-ACCELERATION_FILE = DATA_DIR / "Linear Acceleration.csv"
-LOCATION_FILE = DATA_DIR / "Location.csv"
+LOCATION_URL = (
+    "https://raw.githubusercontent.com/TaraMariaT/"
+    "Soveltavan-matematiikan-ja-fysiikan-projekti/"
+    "master/Data/Location.csv"
+)
 
-acceleration = pd.read_csv(ACCELERATION_FILE)
-location = pd.read_csv(LOCATION_FILE)
+acceleration = pd.read_csv(ACCELERATION_URL)
+location = pd.read_csv(LOCATION_URL)
 
 # Kävelymittauksen lähtötiedot
 
@@ -307,9 +311,6 @@ calculated_speed[valid_indices] = (
 )
 
 gps_data["calculated_speed"] = calculated_speed
-gps_data["calculated_speed"] = np.maximum(
-    gps_data["calculated_speed"], 0
-)
 
 # Keskinopeus ja matka Phyphoxin nopeustiedoista
 
