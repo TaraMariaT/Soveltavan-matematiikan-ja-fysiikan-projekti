@@ -476,15 +476,12 @@ map_coordinates = list(zip(
     gps_data["Longitude (°)"]
 ))
 
-map_center = [
-    gps_data["Latitude (°)"].mean(),
-    gps_data["Longitude (°)"].mean()
-]
+lat1 = gps_data["Latitude (°)"].mean() - 0.005
+lon1 = gps_data["Longitude (°)"].mean()
 
 route_map = folium.Map(
-    location=map_center,
-    zoom_start=15,
-    tiles="OpenStreetMap"
+    location=[lat1, lon1],
+    zoom_start=15
 )
 
 folium.PolyLine(
